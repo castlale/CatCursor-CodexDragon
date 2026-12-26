@@ -1,0 +1,489 @@
+{
+  "upstream": "brocketdesign/cat-cursor",
+  "revision": "d85b52bf5a2cacb38d179bf348e74ae5f6b8e441",
+  "inputs": {
+    "Languages/en.json": "43afb91ad88cd670acb705cbebee04d64b07b0d9a4072d09e9539ee5e699eef8",
+    "Languages/es.json": "b8e6df6c545b78a8309ce5c9428ca3e7285484ce558fd55e3fcd61afd67adf41",
+    "Languages/fr.json": "37bd8ba6d6a7fe3b5f48ed48cf26d54fbdbc0ba08a48a54a89a8a19c0de7b109",
+    "Languages/ja.json": "99b3a92e52f34fc432b7561c97a27d5fad852847d322eec7c1069f2844860640",
+    "Languages/zh-Hans.json": "c036ac0d0afd3e38f5cc805a514c3e6e5baadaba7cc423ba8a621a9c0d9ae840",
+    "Sounds/fall.wav": "1148ace49371b60503a5f6a1b968ff53ace0c64b0a830c1422752097560a3996",
+    "Sounds/purr.wav": "0f81e6a70030efb48d4c09f48d9805d793d9f819a87da323e9aacd261f25fe23",
+    "Sounds/roll.wav": "ad1368902d5cfd4bae2fac0f847f3df22dcd18565ce1304c748a4ff5f88b6e4f",
+    "Sounds/tap.wav": "fb6b0225f01fa7f4926b57c4fe70b1d8cabc25bdf46acbbd64e1da99be27c3fe",
+    "Sounds/tap2.wav": "91b2c0be6bdf1a0f68a27da3f91f5f42a309eb8175cc6de07adf468fada8ab8c",
+    "Sounds/voice-bear.wav": "bbfe9dd12cd499ff43beddbc7948f3abc4c6229f102fa297b614de845aa3b2ef",
+    "Sounds/voice-bunny.wav": "9a9cbbe4f9a59954638ffa02c8200e48e614eb3580fc5e7b174833b742527a92",
+    "Sounds/voice-cat.wav": "3b52236058614336dffe66b8d0196f1e90f8aad7c36cc90d1e796fa0029e34a6",
+    "Sounds/voice-dog.wav": "8eed74ba44631736ce5cec7c0d570930c9b02fe375c26b9f4b49c8e696ffc1bc",
+    "Sounds/voice-fox.wav": "35f8aa16248f4b40b482788c1c8c0f6d09a74471b4965cccd7fbfc1ab701bd96",
+    "Sounds/voice-picture.wav": "02c9d010b4ba41d54094ee084958459dc85bfecad8b32a900fa8700c8380d645",
+    "windows/CatCursor.csproj": "697aea020361cd7f74514baddbf65ceeecb2fa788e3272679e65f5da4592c59b",
+    "windows/Effects.cs": "97ff7ff442f21d3afd2911dcc2ef2d443675eedcdc15bdde33af3ed00d3ee5c3",
+    "windows/Follower.cs": "bf9238a3b65c4dd513f182bd40c71fc8a6c33136b7a11cfcf7b50253ad514407",
+    "windows/Lang.cs": "058644c8c3cb13c1aea9713da65503e3e14d92eaf923c5c499be8fcac26c7e41",
+    "windows/Maths.cs": "ce688209003a30e58b6ad4b4029378f0014bb56ead25cfdd6681187b2247b2a9",
+    "windows/Model.cs": "e48c6489353583f0f2ac232ee587e2fd364ceb77b9693afa73e436739e516547",
+    "windows/Native.cs": "a83cd84609733079dd86d535cafa3c5ba120b9c8e84468d7ec70844c1eebb89c",
+    "windows/Overlay.cs": "7de710a37bfe1e3ce8495ad96ccbcb2156387a1c8e629c497cf906df7e9436a8",
+    "windows/Play.cs": "19fa7791e0c810dc4352259d08f97ee2f707863dfec142f02d81e4d6137ea066",
+    "windows/Pose.cs": "476af90d5c3bfd18836cae5ddc32cec3f155dcb65fca3010527c0fcab36d0d7c",
+    "windows/Program.cs": "f81c7d7c1706131f8677052e804b2d62bd506c01aad867fa2e6b0dc3f4bf0f9c",
+    "windows/Renderer.cs": "6950fe0e55a98c963eb2c6ea3679af735bff4395ade6327b71b6bde99b77100f",
+    "windows/Rig.cs": "ca1f68d717521a8707af8ccdfbc879afd8ebda69193ab1279276910e05568efb",
+    "windows/SelfTest.cs": "d69f4cb81344586823a7d55c4e7712c50ceb29faf076349ac057e8a5807c8965",
+    "windows/Sounds.cs": "03e6fca10ebfb9ba3543dc0d50752b083d5dbdb88d4985cb017e2989a08327c6",
+    "windows/Still.cs": "000642a98e25ac0b5c2dee0fcc2252c720b9fdc082830292c08fd8c54449095b",
+    "windows/Studio.cs": "626b28fb92f96baf2197fcf8c10281f2f572f956365b460f21e56683f68fc42b",
+    "windows/Style.cs": "e09321c426d1eece3ff595e61000540c571a7a3d907cad9e889eebc4ecc3ed28",
+    "windows/Toys.cs": "3398c6cb389965b6732ee57bad4a0817d0378f836cbb794c76f6f6dd4d274381",
+    "windows/app.manifest": "85698bb614ab2da3115e39e5bdb883caa3e31e842d6be5a7d2eaf4f8a2947c6c",
+    "windows/cat.hlsl": "9c3a19e3889805580dec00445d72b2e33573d133df771b19e55379cd324ff6a1"
+  },
+  "changes": {
+    "Languages/en.json": {
+      "sha256": "409f98f54312f186de8238150e48768857250b76a29edfc0702a4d9b47b9c830",
+      "chunks": [
+        [
+          0,
+          6884
+        ],
+        "codexDragon\": \"Codex Dragon\",\n    \"style.",
+        [
+          6884,
+          7524
+        ]
+      ]
+    },
+    "Languages/es.json": {
+      "sha256": "c90d05526829f6951f8b5a4b8a832d93aff92aec3180a1288528284375ba55b1",
+      "chunks": [
+        [
+          0,
+          6683
+        ],
+        "codexDragon\": \"Dragona Codex\",\n    \"style.",
+        [
+          6683,
+          7331
+        ]
+      ]
+    },
+    "Languages/fr.json": {
+      "sha256": "9be6337a9c959fe1fb7aa6fb65f4be221a3eb20c99dda865ff55350bc0313935",
+      "chunks": [
+        [
+          0,
+          6767
+        ],
+        "codexDragon\": \"Dragonne Codex\",\n    \"style.",
+        [
+          6767,
+          7422
+        ]
+      ]
+    },
+    "Languages/ja.json": {
+      "sha256": "37722f7bf264eedd369bee3ad732d1df580c358d2e5eb6e798732d6e718e2eef",
+      "chunks": [
+        [
+          0,
+          5230
+        ],
+        "codexDragon\": \"Codex 竜娘\",\n    \"style.",
+        [
+          5230,
+          5834
+        ]
+      ]
+    },
+    "Languages/zh-Hans.json": {
+      "sha256": "4306feb0e72e0aba267250ca359f4cb1b3c4d6346f0672cab80a1d18f3d6502e",
+      "chunks": [
+        [
+          0,
+          4986
+        ],
+        "codexDragon\": \"Codex 龙娘\",\n    \"style.",
+        [
+          4986,
+          5554
+        ]
+      ]
+    },
+    "windows/CatCursor.csproj": {
+      "sha256": "3bd174a894fa6484802aedc7a1865fa5f2083a1f977927788bff605015351f6f",
+      "chunks": [
+        [
+          0,
+          805
+        ],
+        "-local.5",
+        [
+          805,
+          1419
+        ],
+        "  <PropertyGroup Condition=\"'$(DragonTest)' == 'true'\">\n    <StartupObject>DragonTests</StartupObject>\n    <OutputType>Exe</OutputType>\n    <AssemblyName>DragonTests</AssemblyName>\n  </PropertyGroup>\n  <ItemGroup Condition=\"'$(DragonTest)' == 'true'\">\n    <Compile Include=\"..\\tests\\DragonTests.cs\" />\n  </ItemGroup>\n  <PropertyGroup Condition=\"'$(FollowTest)' == 'true'\">\n    <StartupObject>FollowTests</StartupObject>\n    <OutputType>Exe</OutputType>\n    <AssemblyName>FollowTests</AssemblyName>\n  </PropertyGroup>\n  <ItemGroup Condition=\"'$(FollowTest)' == 'true'\">\n    <Compile Include=\"..\\tests\\FollowTests.cs\" />\n  </ItemGroup>\n  <PropertyGroup Condition=\"'$(OverlayTest)' == 'true'\">\n    <StartupObject>OverlayTests</StartupObject>\n    <OutputType>Exe</OutputType>\n    <AssemblyName>OverlayTests</AssemblyName>\n  </PropertyGroup>\n  <ItemGroup Condition=\"'$(OverlayTest)' == 'true'\">\n    <Compile Include=\"..\\tests\\OverlayTests.cs\" />\n  </ItemGroup>\n</Project>\n"
+      ]
+    },
+    "windows/Follower.cs": {
+      "sha256": "5ccb0497c3c5a6d1386d0499028b854081951d9fe61acb48434ae544b64ad0d6",
+      "chunks": [
+        [
+          0,
+          1484
+        ],
+        "double chase;\n    ",
+        [
+          1484,
+          4414
+        ],
+        "// The first frame of a tumble also needs the new facing for its paw target.\n        if (shake",
+        [
+          5682,
+          5787
+        ],
+        [
+          4414,
+          4633
+        ],
+        "Keep the original walk. Pick up fast strokes immediately, then ease off\n        // over several frames so the last few pixels don't trail after a stop.\n        double fast = Math.Max(0, Math.Min(1, (moved / dt - 250) / 1150));\n        chase = Math.Max(fast * fast * (3 - 2 * fast), chase * Math.Exp(-14 * dt));\n        double walkRate = m.left ? 22 : 11;\n        double rate = walkRate + (80 - walkRate) * chase;\n\n        // Allow a little play during a shake. Bound the remaining distance to\n        // the paw target even after a long frame, without moving the cursor.\n        double slack = locked ? 12 : 0;\n        if (err > slack",
+        [
+          4807,
+          4838
+        ],
+        "lag = Math.Min(24, (err - slack) * Math.Exp(-rate * dt));\n            double f = 1 - (slack + lag) / err",
+        [
+          4895,
+          5654
+        ],
+        " Hit(s);",
+        [
+          5808,
+          6143
+        ],
+        [
+          5664,
+          5681
+        ],
+        [
+          6160,
+          6784
+        ],
+        [
+          5808,
+          5826
+        ],
+        [
+          6802,
+          6947
+        ],
+        [
+          5859,
+          5879
+        ],
+        [
+          6967,
+          7007
+        ],
+        [
+          6056,
+          6085
+        ],
+        "toys = toy",
+        [
+          6142,
+          6160
+        ],
+        [
+          7064,
+          7754
+        ],
+        "chase = 0; }\n}\n"
+      ]
+    },
+    "windows/Model.cs": {
+      "sha256": "ed40bc43dcddf4082bc42e40ac71051b46d5421901f0022396871cbc210ce3bd",
+      "chunks": [
+        [
+          0,
+          4853
+        ],
+        "; s.character = null",
+        [
+          4853,
+          6031
+        ]
+      ]
+    },
+    "windows/Overlay.cs": {
+      "sha256": "3f39f466af53570e353c0cb7d752590330fd5da211a3f4c75049b776a9a9fd2e",
+      "chunks": [
+        [
+          0,
+          127
+        ],
+        ";\nusing System.Threading.Tasks",
+        [
+          127,
+          3094
+        ],
+        "// An audio device change or a busy shell can block for seconds. Never wait\n    // for either on the thread that owns the transparent window's message queue.\n    // Each query has one slot, retained across off/on so a stall can't pile up work.\n    internal sealed class Poll<T>\n    {\n        readonly Func<T> read;\n        Task<T> pending;\n        bool skip;\n        public Poll(Func<T> read) { this.read = read; }\n        public void BeginSession() { skip = pending != null; }\n        public void Request()\n        {\n            if (pending == null) pending = Task.Run(read);\n        }\n        public bool TryTake(out T value)\n        {\n            value = default;\n            if (pending == null || !pending.IsCompleted) return false;\n            var done = pending; pending = null;\n            bool old = skip; skip = false;\n            if (done.IsFaulted)\n            {\n                System.Diagnostics.Trace.WriteLine(done.Exception.GetBaseException().Message);\n                return false; // Keep the previous answer. The next poll can retry.\n            }\n            if (old || done.IsCanceled) return false;\n            value = done.Result;\n            return true;\n        }\n    }\n    readonly Poll<float?> volumePoll;\n    readonly Poll<bool> gamePoll;\n    public ",
+        [
+          3101,
+          3116
+        ],
+        ", Func<float?> volumeQuery = null, Func<bool> screenQuery = null)\n    {\n        model = m;\n        volumePoll = new Poll<float?>(volumeQuery ?? SystemVolume.Read);\n        gamePoll = new Poll<bool>(screenQuery ?? (() =>",
+        [
+          6139,
+          6219
+        ],
+        "));\n    ",
+        [
+          3131,
+          4311
+        ],
+        "volumePoll.BeginSession(); gamePoll.BeginSession();\n            ",
+        [
+          4311,
+          4327
+        ],
+        "null",
+        [
+          4346,
+          4410
+        ],
+        "game = false, elsewhere",
+        [
+          4414,
+          5282
+        ],
+        "volumePoll.TryTake(out var v)",
+        [
+          9064,
+          9104
+        ],
+        [
+          5691,
+          5767
+        ],
+        "\n                    volume = v",
+        [
+          7479,
+          7519
+        ],
+        "gamePoll.TryTake(out var full)) game = full;\n                if (",
+        [
+          5282,
+          5662
+        ],
+        "volumePoll.Request(); gamePoll.Request()",
+        [
+          5778,
+          6111
+        ],
+        [
+          5778,
+          5800
+        ],
+        [
+          6269,
+          6352
+        ],
+        "elsewhere ",
+        [
+          6358,
+          6413
+        ],
+        "game && !elsewhere",
+        [
+          6417,
+          6519
+        ],
+        "bool away = game || elsewhere;",
+        [
+          6610,
+          6630
+        ],
+        [
+          6522,
+          6630
+        ],
+        [
+          6630,
+          14335
+        ]
+      ]
+    },
+    "windows/SelfTest.cs": {
+      "sha256": "fccc636fe1c9bc65fda724176421f22ee849d2dc47c50e29be290d7c5ae37641",
+      "chunks": [
+        [
+          0,
+          13590
+        ],
+        "// Isolated local tests must leave the real Windows sign-in settings untouched.\n        if (Environment.GetEnvironmentVariable(\"CATCURSOR_DIR\") == null)\n        {\n    ",
+        [
+          13582,
+          13674
+        ],
+        [
+          13674,
+          13717
+        ],
+        ");\n        }\n        else log.AppendLine(\"SKIP sign-in registry change (isolated profile)\"",
+        [
+          13717,
+          23588
+        ]
+      ]
+    },
+    "windows/Still.cs": {
+      "sha256": "9f5cae23300724fa7bb34f8414b779b6b8018ac6da217474064ee313ac456fe3",
+      "chunks": [
+        [
+          0,
+          591
+        ],
+        "if (s.IsDragon) { DragonRig.Draw(to, a, s, scale, ox, oy, bones); return; }\n        ",
+        [
+          591,
+          1621
+        ],
+        "if (s.IsDragon) DragonRig.Draw(to, a, s, scale, r.X, r.Y, bones, shadow);\n            else ",
+        [
+          1621,
+          2445
+        ],
+        "if (s.IsDragon) return Image(s, scale: px / 75f + 0.0001f, crop: new RectangleF(82.5f, 91, 75, 75), shadow: 0);\n        ",
+        [
+          2445,
+          3547
+        ],
+        "IsDragon) { using (var head = Head(s,px)) g.DrawImage(head, px*0.08f, px*0.04f, px*0.84f, px*0.84f); return b; }\n            if (s.",
+        [
+          3547,
+          4979
+        ],
+        "\n            if (s.IsDragon) { using (var head = Head(s,px)) g.DrawImage(head, px*0.085f, px*0.06f, px*0.83f, px*0.83f); return b; }",
+        [
+          4979,
+          8578
+        ],
+        "Math.Max(0, B.Length - 12)",
+        [
+          8579,
+          17092
+        ]
+      ]
+    },
+    "windows/Studio.cs": {
+      "sha256": "bb3cd93787d60ab13cd8a3e0ec4dd6173225747dc591e4b5234fc653cda2518b",
+      "chunks": [
+        [
+          0,
+          11486
+        ],
+        [
+          11537,
+          23261
+        ],
+        " || s.IsDragon",
+        [
+          23261,
+          25377
+        ],
+        "string TabName(int i) => L(i == 0 && s.IsDragon ? \"style.\" + Skin.DragonId : Names[i, 0]);\n        ",
+        [
+          25377,
+          25414
+        ],
+        "\n        {\n            ",
+        [
+          25417,
+          25548
+        ],
+        "\n            ",
+        [
+          25549,
+          25636
+        ],
+        "\n            string title = TabName(i); tabs[i].ToolTip = title",
+        [
+          25690,
+          25713
+        ],
+        "SetName(tabs[i], title",
+        [
+          25689,
+          25737
+        ],
+        [
+          25737,
+          25768
+        ],
+        "\n        ",
+        [
+          25769,
+          25863
+        ],
+        "CharacterIndex",
+        [
+          25869,
+          26211
+        ],
+        "TabName(open",
+        [
+          26227,
+          33714
+        ],
+        "x.CharacterIndex, (x, i) => x.SelectCharacter(i));\n            if (s.IsDragon) return",
+        [
+          34080,
+          44702
+        ]
+      ]
+    },
+    "windows/Style.cs": {
+      "sha256": "ec17086af88bd8a5f2df96c83649a1c37c6164ec71cbe2027818e607f4d6de20",
+      "chunks": [
+        [
+          0,
+          1198
+        ],
+        "// Older readers ignore extra fields, but reject an unknown animal in styles.json.\n    public const string DragonId = \"codexDragon\";\n    public string character;\n    public bool IsDragon => animal == Animal.picture && character == DragonId;\n\n    static readonly string[] AnimalNames =",
+        [
+          1236,
+          1265
+        ],
+        [
+          1310,
+          1340
+        ],
+        "AnimalLabels => AnimalNames",
+        [
+          1387,
+          1408
+        ],
+        "animal.\" + n)).Concat(new[] { Lang.L(\"style.\" + DragonId) }).ToArray();\n    public int CharacterIndex => IsDragon ? AnimalNames.Length : (int)animal;\n    public void SelectCharacter(int index)\n    {\n        if ((uint)index > (uint)AnimalNames.Length) throw new ArgumentOutOfRangeException(nameof(index));\n        if (index == CharacterIndex) return;\n        bool dragon = index == AnimalNames.Length;\n        var next = dragon ? Animal.picture : (Animal)index;\n        if (word == Word(animal)) word = Word(next);\n        if (next == Animal.fox) fluff = 2.4f; else if (animal == Animal.fox) fluff = 1;\n        animal = next;\n        character = dragon ? DragonId : null;\n        // Keep the user's picture when switching back and forth.\n        if (animal == Animal.picture && string.IsNullOrEmpty(imageFile) && string.IsNullOrEmpty(emoji))\n            emoji = dragon ? \"\\U0001F409\" : \"\\U0001F438\";\n    }",
+        [
+          1434,
+          1462
+        ],
+        [
+          1340,
+          1462
+        ],
+        [
+          1462,
+          4085
+        ],
+        "\" },\n        new Style { id = DragonId, name = \"Codex Dragon\", animal = Animal.picture, character = DragonId, emoji = \"\\U0001F409\", word = \"HEY!\", fur = \"FAFAFF\", fur2 = \"C1B5E3\", outline = \"FFFFFF\", accent = \"A494D5",
+        [
+          4085,
+          8302
+        ]
+      ]
+    }
+  }
+}

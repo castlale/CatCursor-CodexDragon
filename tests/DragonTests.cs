@@ -1,0 +1,218 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.IO;
+using System.Linq;
+
+// Off-screen only. Never start Program, the overlay, a cursor hook or the sound player.
+static class DragonTests
+{
+    static int failures;
+    static void Check(bool ok, string name)
+    {
+        Console.WriteLine((ok ? "PASS " : "FAIL ") + name);
+        if (!ok) failures++;
+    }
+
+    [STAThread]
+    static int Main(string[] args)
+    {
+        var profile = Environment.GetEnvironmentVariable("CATCURSOR_DIR");
+        if (args.Length != 1 || string.IsNullOrWhiteSpace(profile) || !Path.IsPathRooted(profile))
+        {
+            Console.Error.WriteLine("Use DragonTests.exe <output-directory> with an absolute test CATCURSOR_DIR.");
+            return 2;
+        }
+        // Give this run a private profile even if another suite already used the supplied test folder.
+        string isolated = Path.Combine(profile, "dragon-" + Guid.NewGuid().ToString("N"));
+        Environment.SetEnvironmentVariable("CATCURSOR_DIR", isolated);
+        try
+        {
+            if (Store.Folder != isolated) throw new InvalidOperationException("Test profile was not applied.");
+            string dir = Directory.CreateDirectory(args[0]).FullName;
+            var s = Style.Builtins.Single(x => x.id == "codexDragon");
+            Check(s.IsDragon && s.animal == Animal.picture && Style.Builtins.Count(x => x.IsDragon) == 1, "unique built-in and legacy fallback");
+            var model = new Model();
+            var sample = Style.Builtins.First(x => x.id == "fox").Copy();
+            sample.SelectCharacter(s.CharacterIndex);
+            Check(sample.IsDragon && sample.Title.Length > 0, "select dragon through character picker");
+            sample.SelectCharacter((int)Animal.picture);
+            Check(!sample.IsDragon && sample.animal == Animal.picture, "return to ordinary picture");
+            model.Select(s.id);
+            model.Save();
+            Check(new Model().Current.id == s.id, "built-in selection survives reload");
+            model.Duplicate();
+            model.Edit(x => x.outlineWidth = 0.55f);
+            model.Save();
+            var again = new Model();
+            Check(again.custom.Count == 1 && again.Current.IsDragon && again.Current.Key == model.Current.Key &&
+                !again.Current.IsBuiltin && again.Current.outlineWidth != s.outlineWidth, "editable copy persists without changing built-in");
+            again.Select("fox");
+            Check(!again.Current.IsDragon && again.Current.animal == Animal.fox, "switch back to fox");
+            Render(s, dir);
+            Sequence(s);
+            Bench(s);
+            return failures == 0 ? 0 : 1;
+        }
+        catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+
+    static float Time(Act act)
+    {
+        switch (act)
+        {
+            case Act.leftPaw: case Act.rightPaw: case Act.bothPaws: return .14f;
+            case Act.sleep: return 2.1f;
+            case Act.fall: return 1.25f;
+            case Act.roll: return .29f;
+            case Act.wake: return .46f;
+            case Act.stretch: return .67f;
+            case Act.meow: return .38f;
+            default: return .52f;
+        }
+    }
+
+    // The background of the badge/icon is already opaque. Require light art inside it too.
+    static void Icon(string name, Bitmap b, int size)
+    {
+        using (b)
+        {
+            int light = 0;
+            for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++)
+            {
+                var p = b.GetPixel(x, y);
+                if (p.A >= 128 && p.R > 180 && p.G > 180 && p.B > 180) light++;
+            }
+            Check(b.Width == size && b.Height == size && light > size * size / 25, name + " visible " + size + "px");
+        }
+    }
+
+    static unsafe void Inspect(Surface f, string name)
+    {
+        int solid = 0, edge = 0;
+        var p = (uint*)f.bits;
+        for (int y = 0; y < f.h; y++) for (int x = 0; x < f.w; x++)
+        {
+            uint alpha = p[y * f.w + x] >> 24;
+            if (alpha >= 128) solid++;
+            if (alpha != 0 && (x == 0 || x == f.w - 1 || y == 0 || y == f.h - 1)) edge++;
+        }
+        Check(solid > f.w * f.h / 40 && solid < f.w * f.h / 2 && edge == 0, $"{name} solid={solid} edge={edge}");
+    }
+
+    static int Difference(Bitmap a, Bitmap b)
+    {
+        int n = 0;
+        for (int y = 0; y < a.Height; y++) for (int x = 0; x < a.Width; x++)
+            if (a.GetPixel(x, y) != b.GetPixel(x, y)) n++;
+        return n;
+    }
+
+    static void Render(Style style, string dir)
+    {
+        Icon("tray", Still.Head(style, 32), 32);
+        Icon("badge", Still.Badge(style, 72), 72);
+        Icon("app", Still.AppIcon(style, 128), 128);
+        Icon("gallery", Studio.ThumbPicture(style, 144), 144);
+        var crop = new RectangleF(55, 44, 130, 130);
+        using (var normal = Still.Image(style, scale: 4, crop: crop))
+        using (var rig = Still.Image(style, scale: 4, crop: crop, bones: true))
+        {
+            normal.Save(Path.Combine(dir, "dragon-idle.png"), ImageFormat.Png);
+            rig.Save(Path.Combine(dir, "dragon-bones.png"), ImageFormat.Png);
+            Check(Difference(normal, rig) > 300, "bone overlay changes the still image");
+        }
+        var acts = (Act[])Enum.GetValues(typeof(Act));
+        Check(acts.Length == 17, "all 17 actions");
+        const int w = 240, h = 220, step = h + 22, cols = 6;
+        using (var sheet = new Bitmap(cols * w, ((acts.Length + cols) / cols) * step))
+        using (var g = Graphics.FromImage(sheet))
+        using (var f = new Surface(w, h))
+        using (var font = new Font("Segoe UI", 11, FontStyle.Bold))
+        {
+            var samples = new Dictionary<Act, Bitmap>();
+            try
+            {
+                for (int i = 0; i <= acts.Length; i++)
+                {
+                    bool bones = i == acts.Length;
+                    Act act = bones ? Act.idle : acts[i];
+                    string name = bones ? "bones" : act.ToString();
+                    var a = new Animator { gait = act == Act.run ? 2.6f : 1.6f };
+                    a.play(act);
+                    a.seek(Time(act));
+                    Still.Live(f, a, style, 1, bones: bones);
+                    Inspect(f, name);
+                    int x = (i % cols) * w, y = (i / cols) * step;
+                    bool dark = (i + i / cols) % 2 == 0;
+                    g.FillRectangle(dark ? Brushes.MidnightBlue : Brushes.WhiteSmoke, x, y, w, step);
+                    g.DrawImageUnscaled(f.bmp, x, y);
+                    g.DrawString(name, font, dark ? Brushes.White : Brushes.Black, x + 12, y + h - 4);
+                    if (bones) Check(Difference(samples[Act.idle], f.bmp) > 60, "live bones");
+                    else samples.Add(act, new Bitmap(f.bmp));
+                }
+                foreach (var act in new[] { Act.run, Act.walk, Act.sleep, Act.stretch, Act.loading })
+                    Check(Difference(samples[Act.idle], samples[act]) > 250, act + " differs from idle");
+                Check(Difference(samples[Act.leftPaw], samples[Act.rightPaw]) > 60, "distinct click sides");
+                g.Flush();
+                sheet.Save(Path.Combine(dir, "dragon-actions.png"), ImageFormat.Png);
+            }
+            finally { foreach (var image in samples.Values) image.Dispose(); }
+        }
+    }
+
+    static unsafe void Sequence(Style s)
+    {
+        int frames=0, clipped=0, blank=0;
+        var a = new Animator();
+        using (var f = new Surface(178,164))
+        {
+            foreach (Act act in Enum.GetValues(typeof(Act)))
+            {
+                a.gait = act == Act.run ? 2.6f : 1.6f;
+                a.play(act,true);
+                int steps = (int)Math.Ceiling(30*(act.Duration() ?? 1.6f));
+                for (int i=0; i<steps; i++)
+                {
+                    a.heading = -1.57f + 1.5f*(float)Math.Sin(frames/12.0);
+                    a.step(1f/30);
+                    Still.Live(f,a,s,.737273f);
+                    uint* p = (uint*)f.bits;
+                    int count = 0;
+                    for (int y=0; y<f.h; y++) for (int x=0; x<f.w; x++)
+                        if (p[y*f.w+x] >= 0x80000000)
+                        {
+                            count++;
+                            if (x==0 || x==f.w-1 || y==0 || y==f.h-1) clipped++;
+                        }
+                    if (count<700) blank++;
+                    frames++;
+                }
+            }
+        }
+        Check(blank==0 && clipped==0, $"sequence frames={frames} blank={blank} opaque edge pixels={clipped}");
+    }
+
+    static void Bench(Style s)
+    {
+        using (var f = new Surface(178, 164))
+        {
+            var a = new Animator { gait = 2.6f };
+            a.play(Act.run);
+            const int count = 120;
+            var elapsed = new double[count];
+            for (int i = -8; i < count; i++)
+            {
+                a.step(1f / 60);
+                long start = Stopwatch.GetTimestamp();
+                Still.Live(f, a, s, .737273f);
+                if (i >= 0) elapsed[i] = (Stopwatch.GetTimestamp() - start) * 1000.0 / Stopwatch.Frequency;
+            }
+            Inspect(f, "cursor scale");
+            Array.Sort(elapsed);
+            Console.WriteLine($"Offscreen run, {count} frames at 178x164: mean {elapsed.Average():F3} ms, p95 {elapsed[(count * 95 / 100) - 1]:F3} ms.");
+        }
+    }
+}

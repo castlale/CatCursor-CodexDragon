@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+**/bin/
+**/obj/
+*.exe
+*.wav
+*.png
+*.gif
+*.zip
+*.pdf
+*.log
+.agent-memory/
