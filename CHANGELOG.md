@@ -1,5 +1,13 @@
 # 版本说明
 
+## 1.4.0-local.6
+
+仍基于 [brocketdesign/cat-cursor 的同一提交](https://github.com/brocketdesign/cat-cursor/tree/d85b52bf5a2cacb38d179bf348e74ae5f6b8e441)。
+
+- Codex 龙娘及其自定义副本将点击标记换成重置券，沿用原来的显示开关。其他角色保留圆点。
+- 点击位置取票面左上角，切换角色或屏幕缩放比例时更新指针。「光标」页随角色显示对应开关名称。
+- 增加角色切换、隐藏与系统指针优先级测试，以及 5 种尺寸及缩放组合下的 Windows 光标回读检查。
+
 ## 1.4.0-local.5
 
 基于 [brocketdesign/cat-cursor 的 Windows 工程](https://github.com/brocketdesign/cat-cursor/tree/d85b52bf5a2cacb38d179bf348e74ae5f6b8e441)。Cat Cursor 原作者为 brocketdesign。此处版本号只用于社区扩展。

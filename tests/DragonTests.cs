@@ -5,6 +5,7 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 // Off-screen only. Never start Program, the overlay, a cursor hook or the sound player.
 static class DragonTests
@@ -49,14 +50,63 @@ static class DragonTests
             var again = new Model();
             Check(again.custom.Count == 1 && again.Current.IsDragon && again.Current.Key == model.Current.Key &&
                 !again.Current.IsBuiltin && again.Current.outlineWidth != s.outlineWidth, "editable copy persists without changing built-in");
+            var copy = again.Current;
             again.Select("fox");
             Check(!again.Current.IsDragon && again.Current.animal == Animal.fox, "switch back to fox");
+            Pointers(s, copy, again.Current, dir);
             Render(s, dir);
             Sequence(s);
             Bench(s);
             return failures == 0 ? 0 : 1;
         }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
+    }
+
+    static void Pointers(Style dragon, Style copy, Style fox, string dir)
+    {
+        var settings = new Settings();
+        PointerMode Mode(Style s, bool away = false, bool typing = false) => SystemPointer.Mode(settings, s, away, typing);
+        Check(Mode(dragon) == PointerMode.Ticket && Mode(copy) == PointerMode.Ticket, "ticket for both dragons");
+        Check(Mode(fox) == PointerMode.Dot, "fox keeps the dot");
+        Check(Mode(dragon, away: true) == PointerMode.Own, "restore pointer while away");
+        Check(Mode(dragon, typing: true) == PointerMode.Hidden, "typing hides ticket");
+        settings.showDot = false;
+        Check(Mode(dragon) == PointerMode.Hidden, "hide click marker");
+        settings.hidePointer = false;
+        Check(Mode(dragon) == PointerMode.Own, "system arrow takes priority");
+
+        foreach (int n in new[] { 32, 40, 48, 64 }) Ticket(n, n / 32.0, Path.Combine(dir, $"ticket-{n}.png"));
+        Ticket(32, 3, null);
+    }
+
+    [DllImport("user32.dll")] static extern bool GetIconInfo(IntPtr cursor, out Native.ICONINFO info);
+
+    // Read the actual cursor back so a flipped bitmap or a misplaced hotspot cannot pass as good art.
+    static void Ticket(int n, double scale, string output)
+    {
+        string label = $"ticket {n}px at {scale:P0}";
+        var cursor = SystemPointer.Make(PointerMode.Ticket, scale, n);
+        if (cursor == IntPtr.Zero) { Check(false, label + " creation"); return; }
+        try
+        {
+            if (!GetIconInfo(cursor, out var info)) { Check(false, label + " metadata"); return; }
+            Native.DeleteObject(info.mask);
+            Native.DeleteObject(info.color);
+            using (var f = new Surface(n, n))
+            {
+                f.Clear();
+                if (!Native.DrawIconEx(f.dc, 0, 0, cursor, n, n, 0, IntPtr.Zero, 3)) { Check(false, label + " draw"); return; }
+                Native.GdiFlush();
+                if (output != null) f.bmp.Save(output, ImageFormat.Png);
+                int x = info.x, y = info.y;
+                Check(!info.icon && x > 0 && x < n / 5 && y > 0 && y < n / 5 &&
+                    f.bmp.GetPixel(x, y).A >= 128 && f.bmp.GetPixel(x, n - 1 - y).A == 0,
+                    $"{label} upper-left hotspot ({x},{y})");
+                Check(f.bmp.GetPixel(n / 2, n / 2).A >= 128 && f.bmp.GetPixel(n - 1, n - 1).A == 0,
+                    label + " visible ticket and transparent background");
+            }
+        }
+        finally { Native.DestroyIcon(cursor); }
     }
 
     static float Time(Act act)

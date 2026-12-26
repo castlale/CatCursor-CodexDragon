@@ -42,24 +42,34 @@
   },
   "changes": {
     "Languages/en.json": {
-      "sha256": "409f98f54312f186de8238150e48768857250b76a29edfc0702a4d9b47b9c830",
+      "sha256": "dccb66f1fcc11a885a3c672864efdbad7fe1c37bc321889bef5672e847537db0",
       "chunks": [
         [
           0,
-          6884
+          4471
         ],
-        "codexDragon\": \"Codex Dragon\",\n    \"style.",
+        "ticket\": \"Show reset ticket (click at top left)\",\n    \"cursor.",
         [
-          6884,
+          4471,
+          6870
+        ],
+        "\",\n    \"style.codexDragon\": \"Codex Dragon",
+        [
+          6870,
           7524
         ]
       ]
     },
     "Languages/es.json": {
-      "sha256": "c90d05526829f6951f8b5a4b8a832d93aff92aec3180a1288528284375ba55b1",
+      "sha256": "12e50ab7e855d84703e90d162a8eb391f9cd051a1bcf85978acb5ed686eef939",
       "chunks": [
         [
           0,
+          4209
+        ],
+        "ticket\": \"Vale de reinicio (clic arriba a la izquierda)\",\n    \"cursor.",
+        [
+          4209,
           6683
         ],
         "codexDragon\": \"Dragona Codex\",\n    \"style.",
@@ -70,10 +80,15 @@
       ]
     },
     "Languages/fr.json": {
-      "sha256": "9be6337a9c959fe1fb7aa6fb65f4be221a3eb20c99dda865ff55350bc0313935",
+      "sha256": "c089cef77050a56490090fdde5386e726da692527826f3c82cca651465547309",
       "chunks": [
         [
           0,
+          4293
+        ],
+        "ticket\": \"Ticket de réinitialisation (clic en haut à gauche)\",\n    \"cursor.",
+        [
+          4293,
           6767
         ],
         "codexDragon\": \"Dragonne Codex\",\n    \"style.",
@@ -84,10 +99,15 @@
       ]
     },
     "Languages/ja.json": {
-      "sha256": "37722f7bf264eedd369bee3ad732d1df580c358d2e5eb6e798732d6e718e2eef",
+      "sha256": "c147de93092a6fb16d78f567c4c2346d0834e57c443ce562d3e47711a5b16a80",
       "chunks": [
         [
           0,
+          3293
+        ],
+        "ticket\": \"リセット券を表示（左上でクリック）\",\n    \"cursor.",
+        [
+          3293,
           5230
         ],
         "codexDragon\": \"Codex 竜娘\",\n    \"style.",
@@ -98,10 +118,15 @@
       ]
     },
     "Languages/zh-Hans.json": {
-      "sha256": "4306feb0e72e0aba267250ca359f4cb1b3c4d6346f0672cab80a1d18f3d6502e",
+      "sha256": "06a1462b55db70ef2bb85c0c2b8feb643fe7fad742b2207aeda88552f31e7aa5",
       "chunks": [
         [
           0,
+          3138
+        ],
+        "ticket\": \"显示重置券（左上角点击）\",\n    \"cursor.",
+        [
+          3138,
           4986
         ],
         "codexDragon\": \"Codex 龙娘\",\n    \"style.",
@@ -112,13 +137,13 @@
       ]
     },
     "windows/CatCursor.csproj": {
-      "sha256": "3bd174a894fa6484802aedc7a1865fa5f2083a1f977927788bff605015351f6f",
+      "sha256": "d5e574224b3503bf4747913e7ee52c07b85aa994b897d496570841169e79c11b",
       "chunks": [
         [
           0,
           805
         ],
-        "-local.5",
+        "-local.6",
         [
           805,
           1419
@@ -216,8 +241,91 @@
         ]
       ]
     },
+    "windows/Native.cs": {
+      "sha256": "96f67f98e9a5346bcebe04762951340917c3f880e1690b08253ce3ffa379f9c0",
+      "chunks": [
+        [
+          0,
+          7899
+        ],
+        "enum PointerMode { Own, Hidden, Dot, Ticket }\n\n/// Only replace the standard arrows",
+        [
+          7950,
+          7974
+        ],
+        "cursors stay intact",
+        [
+          8023,
+          8428
+        ],
+        "internal static PointerMode Mode(Settings settings, Style style, bool away, bool typing)\n    {\n        if (away || !settings.hidePointer) return PointerMode.Own;\n        if (typing || !settings.showDot) return PointerMode.Hidden;\n        return style.IsDragon ? PointerMode.Ticket : PointerMode.Dot;\n    }\n\n    ",
+        [
+          8428,
+          8455
+        ],
+        "PointerMode mode",
+        [
+          8463,
+          8484
+        ],
+        "\n        if (mode == PointerMode.Own) { Restore(); return; }",
+        [
+          8484,
+          8527
+        ],
+        [
+          9019,
+          9078
+        ],
+        "    ",
+        [
+          8527,
+          8550
+        ],
+        "\n            {\n                var c = Make(mode, scale, n);\n                if (c == IntPtr.Zero) continue;\n                if (",
+        [
+          8604,
+          8635
+        ],
+        "changed = true;\n                else ",
+        [
+          8635,
+          8657
+        ],
+        "\n            }",
+        [
+          8735,
+          8962
+        ],
+        "internal ",
+        [
+          8962,
+          8981
+        ],
+        "PointerMode mode",
+        [
+          8989,
+          9003
+        ],
+        ", int n)\n    {",
+        [
+          9069,
+          9157
+        ],
+        "int hot = n / 2;\n            if (mode == PointerMode.Ticket) hot = DragonTicket.Draw(s.bmp, scale);\n            else if (mode == PointerMode.Dot",
+        [
+          9164,
+          9940
+        ],
+        "hot, y = hot",
+        [
+          9956,
+          12901
+        ]
+      ]
+    },
     "windows/Overlay.cs": {
-      "sha256": "3f39f466af53570e353c0cb7d752590330fd5da211a3f4c75049b776a9a9fd2e",
+      "sha256": "57d505cd1dcdf250d50fd34fad6d27ef5fff84dffac67b86fef8a5504ac3e117",
       "chunks": [
         [
           0,
@@ -253,9 +361,14 @@
           4346,
           4410
         ],
-        "game = false, elsewhere",
+        "game = false, elsewhere = false, ",
         [
-          4414,
+          4424,
+          4474
+        ],
+        "\n            PointerMode? pointer = null;\n            double pointerScale = 0",
+        [
+          4494,
           5282
         ],
         "volumePoll.TryTake(out var v)",
@@ -311,6 +424,40 @@
         ],
         [
           6630,
+          8154
+        ],
+        "Refresh on style and DPI changes, and after",
+        [
+          8214,
+          8235
+        ],
+        "pointer theme",
+        [
+          8266,
+          8284
+        ],
+        "var want = SystemPointer.Mode(model.set, model.Current,",
+        [
+          8297,
+          8316
+        ],
+        "away, typing)",
+        [
+          8408,
+          8449
+        ],
+        "pointerScale != S",
+        [
+          8445,
+          8459
+        ],
+        [
+          5352,
+          5391
+        ],
+        "SystemPointer.Replace(want, S);\n                    pointer = want;\n                    pointerScale = S;\n                ",
+        [
+          8577,
           14335
         ]
       ]
@@ -378,7 +525,7 @@
       ]
     },
     "windows/Studio.cs": {
-      "sha256": "bb3cd93787d60ab13cd8a3e0ec4dd6173225747dc591e4b5234fc653cda2518b",
+      "sha256": "6f239d599ca317a6f480960d352bd2ee162ff3f80b92e8bdc9c0a4051957f7b3",
       "chunks": [
         [
           0,
@@ -425,6 +572,16 @@
         "\n        ",
         [
           25769,
+          25805
+        ],
+        "$\"cursor {",
+        [
+          25817,
+          25831
+        ],
+        "} {s.IsDragon}\"",
+        [
+          25831,
           25863
         ],
         "CharacterIndex",
@@ -440,6 +597,11 @@
         "x.CharacterIndex, (x, i) => x.SelectCharacter(i));\n            if (s.IsDragon) return",
         [
           34080,
+          38312
+        ],
+        "model.Current.IsDragon ? \"cursor.ticket\" : ",
+        [
+          38312,
           44702
         ]
       ]

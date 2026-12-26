@@ -70,7 +70,7 @@ def apply(source, destination, extension=ROOT):
             if name in files:
                 raise ValueError(f"Duplicate source: {name}")
             files[name] = normalized(file)
-    for name in ("windows/DragonRig.cs", "windows/DragonArt.cs", "windows/DragonMotion.cs", "tests/DragonTests.cs", "tests/FollowTests.cs", "tests/OverlayTests.cs"):
+    for name in ("windows/DragonRig.cs", "windows/DragonArt.cs", "windows/DragonMotion.cs", "windows/DragonTicket.cs", "tests/DragonTests.cs", "tests/FollowTests.cs", "tests/OverlayTests.cs"):
         if name not in files:
             raise ValueError(f"Missing extension file: {name}")
 
