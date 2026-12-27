@@ -1,5 +1,13 @@
 # 版本说明
 
+## 1.4.0-local.7
+
+基于 [brocketdesign/cat-cursor 的 Windows 工程](https://github.com/brocketdesign/cat-cursor/tree/d85b52bf5a2cacb38d179bf348e74ae5f6b8e441)。
+
+- 为龙娘及其副本加入带重置券的文字、链接、水平、垂直和两种对角缩放光标，操作点随功能标记定位。
+- 打字时普通标记可隐藏，文字等功能指针继续提供定位。切换到其他角色或关闭主题时恢复系统功能指针。
+- 五种语言更新光标开关名称。离屏检查在五种缩放组合下核对图案、透明边角和点击位置。
+
 ## 1.4.0-local.6
 
 仍基于 [brocketdesign/cat-cursor 的同一提交](https://github.com/brocketdesign/cat-cursor/tree/d85b52bf5a2cacb38d179bf348e74ae5f6b8e441)。

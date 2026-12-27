@@ -42,13 +42,13 @@
   },
   "changes": {
     "Languages/en.json": {
-      "sha256": "dccb66f1fcc11a885a3c672864efdbad7fe1c37bc321889bef5672e847537db0",
+      "sha256": "19ba71c4466fb54cdd34024a9d77012aa4b510936fcd7a36a2c1085e0fea6300",
       "chunks": [
         [
           0,
           4471
         ],
-        "ticket\": \"Show reset ticket (click at top left)\",\n    \"cursor.",
+        "ticket\": \"Show reset ticket cursors\",\n    \"cursor.",
         [
           4471,
           6870
@@ -61,13 +61,13 @@
       ]
     },
     "Languages/es.json": {
-      "sha256": "12e50ab7e855d84703e90d162a8eb391f9cd051a1bcf85978acb5ed686eef939",
+      "sha256": "d0ea10ee71ec54899a54e16e03b0dba2cc7fce27659a7495f8f629e24c247e8f",
       "chunks": [
         [
           0,
           4209
         ],
-        "ticket\": \"Vale de reinicio (clic arriba a la izquierda)\",\n    \"cursor.",
+        "ticket\": \"Cursores con vale de reinicio\",\n    \"cursor.",
         [
           4209,
           6683
@@ -80,13 +80,13 @@
       ]
     },
     "Languages/fr.json": {
-      "sha256": "c089cef77050a56490090fdde5386e726da692527826f3c82cca651465547309",
+      "sha256": "d51bc1861f95a92d67d19eb53d3f69cb1361807dce23a43fc9c0d3c2e01049e3",
       "chunks": [
         [
           0,
           4293
         ],
-        "ticket\": \"Ticket de réinitialisation (clic en haut à gauche)\",\n    \"cursor.",
+        "ticket\": \"Curseurs à motif de ticket\",\n    \"cursor.",
         [
           4293,
           6767
@@ -99,13 +99,13 @@
       ]
     },
     "Languages/ja.json": {
-      "sha256": "c147de93092a6fb16d78f567c4c2346d0834e57c443ce562d3e47711a5b16a80",
+      "sha256": "16f218f8ac9ffdf1c537dfb13ea72623b7e929d9e46eee19cba44e454c77ce77",
       "chunks": [
         [
           0,
           3293
         ],
-        "ticket\": \"リセット券を表示（左上でクリック）\",\n    \"cursor.",
+        "ticket\": \"リセット券のカーソルを表示\",\n    \"cursor.",
         [
           3293,
           5230
@@ -118,13 +118,13 @@
       ]
     },
     "Languages/zh-Hans.json": {
-      "sha256": "06a1462b55db70ef2bb85c0c2b8feb643fe7fad742b2207aeda88552f31e7aa5",
+      "sha256": "be2fd9544948552fcf281f8cc28e58b78f7287d0e661fb004464c10897c824b0",
       "chunks": [
         [
           0,
           3138
         ],
-        "ticket\": \"显示重置券（左上角点击）\",\n    \"cursor.",
+        "ticket\": \"显示重置券主题光标\",\n    \"cursor.",
         [
           3138,
           4986
@@ -137,13 +137,13 @@
       ]
     },
     "windows/CatCursor.csproj": {
-      "sha256": "d5e574224b3503bf4747913e7ee52c07b85aa994b897d496570841169e79c11b",
+      "sha256": "9d3ae9607816a57b8f07ddb6e848bc7702a1cec9137d4c203ce4ef1c409c3501",
       "chunks": [
         [
           0,
           805
         ],
-        "-local.6",
+        "-local.7",
         [
           805,
           1419
@@ -242,82 +242,72 @@
       ]
     },
     "windows/Native.cs": {
-      "sha256": "96f67f98e9a5346bcebe04762951340917c3f880e1690b08253ce3ffa379f9c0",
+      "sha256": "d7091868998b7e03f62360a2367104c3189b8628282a0219cc95c3bb737ad018",
       "chunks": [
         [
           0,
           7899
         ],
-        "enum PointerMode { Own, Hidden, Dot, Ticket }\n\n/// Only replace the standard arrows",
-        [
-          7950,
-          7974
-        ],
-        "cursors stay intact",
+        "enum PointerMode { Own, Hidden, Dot, Ticket, TicketTyping }\n\n/// Only the dragon decorates text, link and resize cursors",
         [
           8023,
-          8428
+          8081
         ],
-        "internal static PointerMode Mode(Settings settings, Style style, bool away, bool typing)\n    {\n        if (away || !settings.hidePointer) return PointerMode.Own;\n        if (typing || !settings.showDot) return PointerMode.Hidden;\n        return style.IsDragon ? PointerMode.Ticket : PointerMode.Dot;\n    }\n\n    ",
+        "Arrows",
         [
-          8428,
-          8455
+          8084,
+          8104
         ],
-        "PointerMode mode",
+        "\n    static readonly uint[] Tools = { 32513, 32649, 32642, 32643, 32644, 32645 };",
         [
-          8463,
-          8484
+          8152,
+          8421
         ],
-        "\n        if (mode == PointerMode.Own) { Restore(); return; }",
+        ", toolsChanged;\n\n    internal static PointerMode Mode(Settings settings, Style style, bool away, bool typing)\n    {\n        if (away || !settings.hidePointer) return PointerMode.Own;\n        if (!settings.showDot) return PointerMode.Hidden;\n        if (style.IsDragon) return typing ? PointerMode.TicketTyping : PointerMode.Ticket;\n        return typing ? PointerMode.Hidden : PointerMode.Dot;\n    }\n\n    public static void Replace(PointerMode mode, double scale)\n    {\n        if (mode == PointerMode.Own) { Restore(); return; }",
         [
           8484,
           8527
         ],
+        "bool decorate = mode == PointerMode.Ticket || mode == PointerMode.TicketTyping;\n            // Reload the user's complete theme once when leaving the dragon.\n            if (toolsChanged && !decorate) Restore();\n    ",
         [
-          9019,
+          9011,
           9078
         ],
-        "    ",
+        "    foreach (var id in Arrows)\n                Apply(id, mode == PointerMode.TicketTyping ? PointerMode.Hidden : mode);\n            if (decorate)\n                foreach (var id in Tools) Apply(id, PointerMode.Ticket);\n\n            void Apply(uint id, PointerMode shape)\n            {\n                var c = Make(shape, scale, n, id);\n                if (c == IntPtr.Zero) return;\n                if (Native.SetSystemCursor(c, id",
         [
-          8527,
-          8550
+          9220,
+          9261
         ],
-        "\n            {\n                var c = Make(mode, scale, n);\n                if (c == IntPtr.Zero) continue;\n                if (",
-        [
-          8604,
-          8635
-        ],
-        "changed = true;\n                else ",
-        [
-          8635,
-          8657
-        ],
-        "\n            }",
+        "changed = true;\n                    toolsChanged |= decorate;\n                }\n                else Native.DestroyIcon(c);\n            }",
         [
           8735,
-          8962
+          8802
         ],
-        "internal ",
         [
-          8962,
-          8981
+          8478,
+          8527
         ],
-        "PointerMode mode",
+        "if ((changed || force) &&",
+        [
+          8850,
+          8903
+        ],
+        ")\n                changed = toolsChanged = false;\n        }\n    }\n\n    internal static IntPtr Make(PointerMode mode",
         [
           8989,
           9003
         ],
-        ", int n)\n    {",
+        ", int n, uint id)\n    {",
         [
           9069,
           9157
         ],
-        "int hot = n / 2;\n            if (mode == PointerMode.Ticket) hot = DragonTicket.Draw(s.bmp, scale);\n            else if (mode == PointerMode.Dot",
+        "var hot = new System.Drawing.Point(n / 2, n / 2);\n            if (mode == PointerMode.Ticket) hot = DragonTicket.Draw(s.bmp, scale, id);\n            else if (mode == PointerMode.Dot",
         [
           9164,
           9940
         ],
-        "hot, y = hot",
+        "hot.X, y = hot.Y",
         [
           9956,
           12901

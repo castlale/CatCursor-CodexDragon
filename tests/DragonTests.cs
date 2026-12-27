@@ -69,23 +69,39 @@ static class DragonTests
         Check(Mode(dragon) == PointerMode.Ticket && Mode(copy) == PointerMode.Ticket, "ticket for both dragons");
         Check(Mode(fox) == PointerMode.Dot, "fox keeps the dot");
         Check(Mode(dragon, away: true) == PointerMode.Own, "restore pointer while away");
-        Check(Mode(dragon, typing: true) == PointerMode.Hidden, "typing hides ticket");
+        Check(Mode(dragon, typing: true) == PointerMode.TicketTyping, "typing hides the ordinary ticket but keeps editing tools");
+        Check(Mode(fox, typing: true) == PointerMode.Hidden, "typing hides the fox dot");
         settings.showDot = false;
         Check(Mode(dragon) == PointerMode.Hidden, "hide click marker");
+        Check(Mode(dragon, typing: true) == PointerMode.Hidden, "typing respects a disabled marker");
         settings.hidePointer = false;
         Check(Mode(dragon) == PointerMode.Own, "system arrow takes priority");
 
-        foreach (int n in new[] { 32, 40, 48, 64 }) Ticket(n, n / 32.0, Path.Combine(dir, $"ticket-{n}.png"));
-        Ticket(32, 3, null);
+        foreach (int n in new[] { 32, 40, 48, 64 }) Tickets(n, n / 32.0, dir);
+        Tickets(32, 3, null);
     }
 
     [DllImport("user32.dll")] static extern bool GetIconInfo(IntPtr cursor, out Native.ICONINFO info);
 
-    // Read the actual cursor back so a flipped bitmap or a misplaced hotspot cannot pass as good art.
-    static void Ticket(int n, double scale, string output)
+    static void Tickets(int n, double scale, string dir)
     {
-        string label = $"ticket {n}px at {scale:P0}";
-        var cursor = SystemPointer.Make(PointerMode.Ticket, scale, n);
+        var samples = new List<int[]>();
+        // Arrow, text, link, NW-SE, NE-SW, horizontal and vertical resize. Coordinates are at 96 dpi.
+        foreach (var (id, hx, hy) in new (uint, int, int)[] {
+            (32512, 3, 3), (32513, 6, 16), (32649, 8, 3), (32642, 11, 20),
+            (32643, 20, 20), (32644, 16, 23), (32645, 7, 16) })
+        {
+            string name = id == 32512 ? $"ticket-{n}.png" : $"ticket-{id}-{n}.png";
+            Ticket(n, scale, dir == null ? null : Path.Combine(dir, name), id, hx, hy, samples);
+        }
+        Check(samples.Count == 7, $"distinct ticket images {n}px at {scale:P0}");
+    }
+
+    // Read the actual cursor back so a flipped bitmap or a misplaced hotspot cannot pass as good art.
+    static void Ticket(int n, double scale, string output, uint id, int hx, int hy, List<int[]> samples)
+    {
+        string label = $"ticket {id} {n}px at {scale:P0}";
+        var cursor = SystemPointer.Make(PointerMode.Ticket, scale, n, id);
         if (cursor == IntPtr.Zero) { Check(false, label + " creation"); return; }
         try
         {
@@ -99,11 +115,27 @@ static class DragonTests
                 Native.GdiFlush();
                 if (output != null) f.bmp.Save(output, ImageFormat.Png);
                 int x = info.x, y = info.y;
-                Check(!info.icon && x > 0 && x < n / 5 && y > 0 && y < n / 5 &&
-                    f.bmp.GetPixel(x, y).A >= 128 && f.bmp.GetPixel(x, n - 1 - y).A == 0,
-                    $"{label} upper-left hotspot ({x},{y})");
-                Check(f.bmp.GetPixel(n / 2, n / 2).A >= 128 && f.bmp.GetPixel(n - 1, n - 1).A == 0,
-                    label + " visible ticket and transparent background");
+                double z = Math.Min(scale, n / 32.0);
+                Check(!info.icon && Math.Abs(x / z - hx) <= 2 && Math.Abs(y / z - hy) <= 2 &&
+                    f.bmp.GetPixel(x, y).A >= 192, $"{label} visible hotspot ({x},{y})");
+                if (id == 32512)
+                    Check(x > 0 && x < n / 5 && y > 0 && y < n / 5 && f.bmp.GetPixel(x, n - 1 - y).A == 0 &&
+                        f.bmp.GetPixel(n / 2, n / 2).A >= 128, label + " upright ticket");
+
+                int gold = 0, purple = 0, corners = 0;
+                var pixels = new int[n * n];
+                for (int j = 0; j < n; j++) for (int i = 0; i < n; i++)
+                {
+                    var c = f.bmp.GetPixel(i, j);
+                    pixels[j * n + i] = c.ToArgb();
+                    if ((i == 0 || i == n - 1) && (j == 0 || j == n - 1) && c.A == 0) corners++;
+                    if (c.A < 192) continue;
+                    if (c.R > 200 && c.G > 130 && c.G - c.B > 25) gold++;
+                    if (c.B > 170 && c.B - c.R > 20 && c.B - c.G > 30) purple++;
+                }
+                Check(corners == 4 && gold >= 6 * z * z && purple >= 2 * z * z,
+                    $"{label} clear corners={corners} gold={gold} purple={purple}");
+                if (!samples.Any(previous => previous.SequenceEqual(pixels))) samples.Add(pixels);
             }
         }
         finally { Native.DestroyIcon(cursor); }
